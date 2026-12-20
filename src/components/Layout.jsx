@@ -74,7 +74,7 @@ export default function Layout() {
       <main className={`overscroll-none ${location.pathname === "/" ? "relative z-[1] pb-[72px]" : "relative z-[1] max-w-5xl mx-auto px-4 py-8"}`}>
         <RouteTransition />
         {/* keeps content clear of the mobile tab bar */}
-        <div className={native ? "h-[84px] md:hidden" : "h-[72px] md:hidden"} aria-hidden="true" />
+        <div className={native ? "h-[96px] md:hidden" : "h-[72px] md:hidden"} aria-hidden="true" />
       </main>
       <TabBar native={native} />
     </div>

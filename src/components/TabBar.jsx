@@ -64,7 +64,21 @@ export default function TabBar({ native = false }) {
     <nav
       aria-label="Primary"
       className={`md:hidden fixed inset-x-0 bottom-0 z-50 flex items-stretch${native ? " tab-bar-native" : ""}`}
-      style={{
+      style={native ? {
+        // Store build: a floating glass pill that hovers clear of the home
+        // indicator, the way a native tab bar sits.
+        paddingBottom: 0,
+        left: 10,
+        right: 10,
+        bottom: "calc(env(safe-area-inset-bottom) + 10px)",
+        borderRadius: 22,
+        overflow: "hidden",
+        background: "rgba(3,3,4,.88)",
+        border: "1px solid rgba(212,175,55,.28)",
+        backdropFilter: "blur(22px) saturate(1.2)",
+        WebkitBackdropFilter: "blur(22px) saturate(1.2)",
+        boxShadow: "0 12px 34px rgba(0,0,0,.68), inset 0 1px 0 rgba(245,230,200,.06)",
+      } : {
         paddingBottom: "env(safe-area-inset-bottom)",
         background: "var(--surface-glass-strong)",
         borderTop: "1px solid var(--neo-border)",
