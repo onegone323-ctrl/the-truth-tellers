@@ -6,6 +6,7 @@ import Starfield from "@/components/Starfield";
 import TabBar from "@/components/TabBar";
 import RouteTransition from "@/components/RouteTransition";
 import CompactHeader from "@/components/CompactHeader";
+import { isNativeApp } from "@/lib/nativeApp";
 
 const NAV = [
   { to: "/", label: "Consult" },
@@ -23,6 +24,9 @@ const NAV = [
 
 export default function Layout() {
   const location = useLocation();
+  // Store builds get a native shell (full-height, native tab bar); the
+  // website keeps its current chrome exactly as it is.
+  const native = isNativeApp();
   // The Admin room link is visible to the keeper only.
   const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
@@ -52,13 +56,13 @@ export default function Layout() {
   );
 
   return (
-    <div className="obsidian-page min-h-screen overflow-x-hidden text-foreground" style={{ background: "var(--void-deep)", paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <div className={`obsidian-page min-h-screen overflow-x-hidden text-foreground${native ? " native-shell" : ""}`} style={{ background: "var(--void-deep)", paddingBottom: "env(safe-area-inset-bottom)" }}>
       <Starfield />
       <header
         className="sticky top-0 z-40 px-3 sm:px-4"
         style={{
           paddingTop: "max(env(safe-area-inset-top), 0px)",
-          borderBottom: "1px solid var(--neo-border)",
+          borderBottom: native ? "none" : "1px solid var(--neo-border)",
           background: "var(--surface-glass)",
           backdropFilter: "blur(18px)",
           animation: "materialize .8s ease both",
@@ -70,9 +74,9 @@ export default function Layout() {
       <main className={`overscroll-none ${location.pathname === "/" ? "relative z-[1] pb-[72px]" : "relative z-[1] max-w-5xl mx-auto px-4 py-8"}`}>
         <RouteTransition />
         {/* keeps content clear of the mobile tab bar */}
-        <div className="h-[72px] md:hidden" aria-hidden="true" />
+        <div className={native ? "h-[84px] md:hidden" : "h-[72px] md:hidden"} aria-hidden="true" />
       </main>
-      <TabBar />
+      <TabBar native={native} />
     </div>
   );
 }

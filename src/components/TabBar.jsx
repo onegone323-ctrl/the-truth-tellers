@@ -28,7 +28,7 @@ const stackOf = (root) => {
 
 // Fixed bottom tab bar (mobile only). Each tab maintains its own back
 // history; tapping the tab you're already on resets it to its root.
-export default function TabBar() {
+export default function TabBar({ native = false }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const activeRoot = tabRootOf(pathname);
@@ -63,7 +63,7 @@ export default function TabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="md:hidden fixed inset-x-0 bottom-0 z-50 flex items-stretch"
+      className={`md:hidden fixed inset-x-0 bottom-0 z-50 flex items-stretch${native ? " tab-bar-native" : ""}`}
       style={{
         paddingBottom: "env(safe-area-inset-bottom)",
         background: "var(--surface-glass-strong)",

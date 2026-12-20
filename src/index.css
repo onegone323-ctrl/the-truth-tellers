@@ -664,3 +664,28 @@
   .hero-word { animation: none; filter: drop-shadow(0 0 8px rgba(212, 175, 55, .22)); }
   .hero-letter { animation: none; filter: none; }
 }
+
+/* ===== Installed store build (iOS / Android) =====
+   Applied only inside the native shell (src/lib/nativeApp.js). The website on
+   computers and in phone browsers is untouched. */
+.native-shell {
+  /* dvh keeps the shell full-height under the home indicator, where 100vh
+     leaves a strip of dead space in a standalone shell. */
+  min-height: 100dvh;
+}
+/* The header reads as a native title bar: glassier, no hairline. */
+.native-shell > header {
+  backdrop-filter: blur(24px) saturate(1.25);
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+}
+/* The tab bar sits like a real native tab bar: taller targets, solid glass,
+   and a soft lift off the content instead of a boxed border. */
+.tab-bar-native {
+  background: rgba(3, 3, 4, .94) !important;
+  border-top-color: rgba(212, 175, 55, .22) !important;
+  box-shadow: 0 -12px 34px rgba(0, 0, 0, .62);
+}
+.tab-bar-native .tab-link { min-height: 62px; }
+.tab-bar-native .tab-label { font-size: 11px; letter-spacing: .4px; }
+/* No visible scrollbars anywhere in the shell. */
+.native-shell ::-webkit-scrollbar { width: 0; height: 0; }
